@@ -1,0 +1,11 @@
+{
+  "name": "fretwise-desktop",
+  "version": "0.1.0",
+  "description": "Local, on-device macOS edition of Fretwise",
+  "author": "Fretwise contributors",
+  "private": true,
+  "main": "main.cjs",
+  "dependencies": {
+    "fretwise-runtime": "file:runtime-package"
+  }
+}

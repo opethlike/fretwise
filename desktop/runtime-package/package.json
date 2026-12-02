@@ -1,0 +1,6 @@
+{
+  "name": "fretwise-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Package marker that keeps the Fretwise desktop bundle free of unused web build dependencies"
+}

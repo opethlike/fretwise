@@ -1,0 +1,93 @@
+{
+  "name": "fretwise-scale-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "node desktop/static-site.cjs",
+    "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "lint": "eslint .",
+    "desktop:prepare": "npm run build && bash desktop/build-icon.sh && npm ci --prefix desktop --omit=dev --ignore-scripts --no-audit --no-fund",
+    "desktop:pack": "npm run desktop:prepare && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac dir --arm64 && codesign --force --deep --sign - release/mac-arm64/Fretwise.app",
+    "desktop:install": "node desktop/install-local.mjs",
+    "desktop:verify": "node desktop/verify-build.mjs",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "electron": "43.8.13",
+    "electron-builder": "26.18.0",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3"
+  },
+  "type": "module",
+  "build": {
+    "appId": "org.fretwise.desktop",
+    "productName": "Fretwise",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "app": "desktop",
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "package.json",
+      "static-site.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "out",
+        "to": "site"
+      },
+      {
+        "from": "LICENSE",
+        "to": "Fretwise-LICENSE.txt"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "minimumSystemVersion": "12.0",
+      "icon": "desktop/runtime-assets/Fretwise.icns",
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Fretwise uses the microphone only when you start a local recording or single-note pitch drill.",
+        "LSMultipleInstancesProhibited": true
+      }
+    }
+  },
+  "license": "MIT",
+  "overrides": {
+    "@electron/universal": {
+      "minimatch": "11.0.10"
+    },
+    "app-builder-lib": {
+      "minimatch": "11.0.10",
+      "tar": "8.0.5"
+    },
+    "node-gyp": {
+      "tar": "8.0.5"
+    }
+  }
+}
