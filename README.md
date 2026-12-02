@@ -19,6 +19,8 @@ The practice tools work without an account or API key. The app synthesizes backi
 
 ## Contribute
 
+If you have a guitar, [try the pitch coach on the open low E and high E strings](https://github.com/opethlike/fretwise/issues/1) and tell us which notes it displays.
+
 Try a practice exercise on your instrument. If something looks or sounds wrong, open an issue with the route, key, scale or chord, your browser or macOS version, and what you expected. Use a made-up song title for examples. Keep personal notes and recordings private.
 
 To submit a change, fork the repository, create a branch, and run:
